@@ -45,7 +45,7 @@ pip install requests        # Python
 
 ## Track a Product with a Target Price
 
-Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seconds). Each price check of a tracked product costs 1 credit; a product checked daily uses about 30 credits a month. Each alert email costs 20 credits on the free plan, 10 with credit packs, 10 on Starter, 3 on Pro, 1 on Business; without enough credits, the alert isn't sent. Without credits the product is added and its first check waits. What Zalando answers shows on the product (last_error), never as an error here. Adding a product you already track returns it unchanged, with status 200.
+Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seconds). Each price check of a tracked product costs 1 credit; a product checked daily uses about 30 credits a month. Each alert email costs 60 credits on the free plan, 20 with credit packs, 10 on Starter, 3 on Pro, 1 on Business; without enough credits, the alert isn't sent. Without credits the product is added and its first check waits. What Zalando answers shows on the product (last_error), never as an error here. Adding a product you already track returns it unchanged, with status 200.
 
 `POST https://www.zaltrack.dev/api/v1/products` · **1 credit per price check** · [API reference](https://www.zaltrack.dev/docs)
 
@@ -54,10 +54,10 @@ Adds an article reference or a Zalando link to your watchlist. A reference alone
 | Parameter | In | Type | Required | Description |
 |---|---|---|---|---|
 | `product` | body | string | ✅ | article reference (NI112N022-A11) or Zalando product link. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link. |
-| `marketplace` | body | string (`de`, `fr`, `it`, `es`, `co.uk`) | — | Zalando store, e.g. de for zalando.de. A product link sets it on its own. |
+| `marketplace` | body | string (`de`, `fr`, `it`, `es`, `co.uk`, `nl`) | — | Zalando store, e.g. de for zalando.de. A product link sets it on its own. |
 | `target_price` | body | number | — | Email the owner when the price goes at or below this amount (on the free plan, for the first 5 products with an alert). null removes it. |
 | `interval_minutes` | body | integer (`5`, `30`, `60`, `360`, `720`, `1440`) | — | Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business. |
-| `wait` | body | boolean | — | Answer once the first check is done (up to 45 seconds) |
+| `wait` | body | boolean | — | Answer once the first check is done (up to 45 seconds). Counts as a history read (600 per hour). |
 
 ### Python example
 
