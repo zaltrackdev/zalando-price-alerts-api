@@ -21,4 +21,4 @@ export ZALTRACK_API_KEY="your-api-key"   # https://www.zaltrack.dev/signup
 | Node.js | [`nodejs/create_alert.mjs`](nodejs/create_alert.mjs) |
 | Node.js | [`nodejs/update_alert.mjs`](nodejs/update_alert.mjs) |
 
-Questions? Read the [API reference](https://www.zaltrack.dev/docs).
+Questions? Read the [API reference](https://www.zaltrack.dev/docs?utm_source=github&utm_medium=referral&utm_campaign=zalando-price-alerts-api).
